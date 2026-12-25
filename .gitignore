@@ -1,0 +1,6 @@
+node_modules/
+.env
+eval/results/
+*.log
+npm-debug.log*
+algogap-submission.zip
