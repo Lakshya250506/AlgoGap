@@ -1,0 +1,82 @@
+/* Small additions on top of Tailwind (CDN). No glow or neon effects. */
+html, body { max-width: 100%; overflow-x: hidden; } /* last-resort guard; children are sized to avoid needing it */
+body { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+
+/* Keyboard focus: always visible, plain outline. */
+:focus-visible { outline: 2px solid #1e293b; outline-offset: 2px; }
+[tabindex="-1"]:focus { outline: none; }
+[tabindex="-1"]:focus-visible { outline: 2px solid #1e293b; outline-offset: 2px; }
+
+.skip-link { position: absolute; left: -999px; top: 0; background: #1e293b; color: #fff; padding: 0.5rem 0.75rem; z-index: 50; }
+.skip-link:focus { left: 0.5rem; top: 0.5rem; }
+
+/* Code and numbers: fixed-width figures, never wrap, scroll sideways inside their box. */
+.code-block, textarea.code-input, .tnum {
+  font-variant-numeric: tabular-nums;
+}
+.code-block, textarea.code-input {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  tab-size: 4;
+}
+@media (min-width: 640px) {
+  .code-block, textarea.code-input { font-size: 0.875rem; }
+}
+.code-block { max-width: 100%; overflow-x: auto; white-space: pre; -webkit-overflow-scrolling: touch; }
+textarea.code-input { resize: vertical; white-space: pre; overflow-x: auto; background: #fff; }
+.code-line { display: flex; white-space: pre; min-width: max-content; }
+.code-line .ln { flex: none; width: 2.5rem; padding-right: 0.75rem; text-align: right; color: #6b7280; user-select: none; }
+.code-line .src { flex: 1; padding-right: 0.75rem; }
+.code-line.flag { background: #fef3c7; box-shadow: inset 3px 0 0 #d97706; }
+
+/* Primary action: sticky at the bottom of the viewport on phones, inline from 640px up. */
+.action-bar {
+  display: flex; flex-direction: column; gap: 0.5rem;
+  position: sticky; bottom: 0; z-index: 10;
+  margin: 0.75rem -1rem -1rem; padding: 0.75rem 1rem;
+  background: #fff; border-top: 1px solid #e2e8f0;
+}
+@media (min-width: 640px) {
+  .action-bar {
+    position: static; flex-direction: row; align-items: center; gap: 0.75rem;
+    margin: 0.75rem 0 0; padding: 0; border-top: 0;
+  }
+}
+
+/* Multiple-choice and drill options */
+.opt-btn { overflow-wrap: anywhere; white-space: normal; height: auto; }
+.opt-btn[disabled] { cursor: default; }
+.opt-btn.drill-right { background: #f0fdf4; border-color: #16a34a; }
+.opt-btn.drill-wrong { background: #fef2f2; border-color: #f87171; }
+.opt-btn.drill-right[disabled], .opt-btn.drill-wrong[disabled] { opacity: 1; color: inherit; }
+.opt-btn .tag { font-size: 0.75rem; color: #475569; }
+
+/* Drill cards: text wraps and the card grows, so nothing is clipped. */
+.drill-card { min-width: 0; overflow: visible; overflow-wrap: anywhere; }
+.drill-card .drill-feedback { overflow-wrap: anywhere; padding-bottom: 0.25rem; }
+
+/* History */
+.bar-track { display: flex; overflow: hidden; background: #e5e7eb; height: 0.5rem; border-radius: 0.125rem; }
+.bar-fill { flex: none; background: #475569; height: 100%; }
+/* Drill practice: a striped segment, so it is told apart from sessions by pattern and not only by colour. */
+.bar-fill-drill { flex: none; height: 100%; background: repeating-linear-gradient(45deg, #64748b 0, #64748b 3px, #cbd5e1 3px, #cbd5e1 6px); }
+/* Legend swatches use the same fills as the bars (pattern, not only colour). */
+.legend-swatch { display: inline-block; width: 1.25rem; height: 0.5rem; vertical-align: middle; border-radius: 0.125rem; }
+@media (forced-colors: active) { .bar-fill { background: CanvasText; } .bar-fill-drill { background: repeating-linear-gradient(45deg, CanvasText 0, CanvasText 2px, Canvas 2px, Canvas 5px); } .bar-track { outline: 1px solid CanvasText; } }
+.history-card { min-width: 0; overflow-wrap: anywhere; }
+
+/* Replay trace table: scrolls inside its wrapper, never the page. */
+.trace-wrap { overflow-x: auto; max-width: 100%; -webkit-overflow-scrolling: touch; }
+.trace-table { min-width: 34rem; border-collapse: collapse; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.trace-table th, .trace-table td { padding: 0.25rem 0.5rem; text-align: left; border-bottom: 1px solid #e2e8f0; }
+.trace-table tr.stall td { background: #fef3c7; }
+
+main { padding-bottom: 2rem; }
+
+/* Workflow: DIAGNOSE > REASON > PRACTICE > REVIEW. The current step is marked with aria-current="step". */
+.step { display: flex; flex-direction: column; gap: 0.125rem; padding: 0.5rem 0.625rem; border: 1px solid #cbd5e1; border-radius: 0.25rem; background: #fff; color: #475569; font-size: 0.75rem; line-height: 1.25; }
+.step strong { color: #1e293b; font-size: 0.8125rem; }
+.step[aria-current="step"] { background: #1e293b; border-color: #1e293b; color: #e2e8f0; }
+.step[aria-current="step"] strong { color: #fff; }
+@media (max-width: 639px) { .step span { display: none; } .step { padding: 0.375rem 0.5rem; } }

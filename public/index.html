@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AlgoGap: C++ DSA misconception diagnostics</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body class="bg-slate-50 text-slate-800">
+  <a href="#code" class="skip-link">Skip to the code editor</a>
+
+  <header class="border-b border-slate-200 bg-white">
+    <div class="mx-auto max-w-4xl px-4 py-3">
+      <h1 class="text-lg font-semibold sm:text-xl">AlgoGap</h1>
+      <p class="text-sm text-slate-600">Find out why your C++ data structures and algorithms reasoning failed, before you see a fix.</p>
+    </div>
+  </header>
+
+  <div class="border-b border-amber-200 bg-amber-50">
+    <p class="mx-auto max-w-4xl px-4 py-2 text-xs text-amber-900 sm:text-sm">
+      <strong>AlgoGap does not compile or execute C++ code.</strong>
+      It reads your code as text, runs simple pattern checks, and (for non-preset code) asks an AI model. It can be wrong.
+    </p>
+  </div>
+
+  <nav aria-label="Learning steps" class="mx-auto max-w-4xl px-4 pt-3">
+    <ol id="workflow" class="grid grid-cols-2 gap-2 sm:grid-cols-4">
+      <li class="step" data-step="diagnose"><strong>1. Diagnose</strong><span>Paste code and see which lines to check.</span></li>
+      <li class="step" data-step="reason"><strong>2. Reason</strong><span>Answer a question about your own thinking.</span></li>
+      <li class="step" data-step="practice"><strong>3. Practice</strong><span>Try a different example of the same idea.</span></li>
+      <li class="step" data-step="review"><strong>4. Review</strong><span>Look back at your history.</span></li>
+    </ol>
+  </nav>
+
+  <main class="mx-auto max-w-4xl space-y-4 px-4 py-4 sm:space-y-5 sm:py-6">
+
+    <!-- Input -->
+    <section class="min-w-0 rounded border border-slate-200 bg-white p-4 sm:p-5" aria-labelledby="h-input">
+      <h2 id="h-input" class="mb-2 font-semibold">1. Paste buggy C++ or load a preset</h2>
+      <section class="mb-3 rounded border border-slate-200 bg-slate-50 p-3 text-xs text-slate-700 sm:text-sm" aria-label="What happens to your code">
+        <ul class="list-disc space-y-1 pl-5">
+          <li><strong>Sent for AI analysis:</strong> code you paste, and any optional problem constraints you add, are sent to Groq. Only the site name of a problem link is sent. Do not paste anything private.</li>
+          <li><strong>No AI call for presets:</strong> the five preset examples use stored text.</li>
+          <li><strong>Stored here:</strong> your learning history stays in this browser.</li>
+          <li><strong>Never run:</strong> AlgoGap never compiles or executes your C++.</li>
+          <li><strong>Suggestions, not proof:</strong> AI diagnoses and static warnings can be wrong.</li>
+        </ul>
+      </section>
+      <div id="presets" class="mb-3 grid grid-cols-1 gap-2 sm:flex sm:flex-wrap" role="group" aria-label="Presets"></div>
+      <label for="code" class="sr-only">C++ code</label>
+      <textarea id="code" class="code-input h-52 w-full rounded border border-slate-300 p-3 sm:h-64"
+        spellcheck="false" autocapitalize="off" autocomplete="off"
+        placeholder="Paste up to 150 lines / 8,000 characters of C++ here..."></textarea>
+      <details id="problem-details" class="mt-3 rounded border border-slate-200 bg-slate-50">
+        <summary class="flex min-h-[44px] cursor-pointer items-center px-3 text-sm font-medium">Optional: problem prompt and link</summary>
+        <div class="space-y-3 border-t border-slate-200 p-3">
+          <div>
+            <label for="problem-context" class="mb-1 block text-sm font-medium">Problem prompt / constraints <span class="font-normal text-slate-500">(optional)</span></label>
+            <textarea id="problem-context" rows="3" maxlength="1000" spellcheck="false"
+              class="w-full rounded border border-slate-300 bg-white p-2 text-sm"
+              placeholder="Rules and constraints, e.g. lowercase letters only, 1 &lt;= n &lt;= 100000. Not test answers."></textarea>
+            <p id="problem-counter" class="mt-1 text-xs text-slate-500"></p>
+          </div>
+          <div>
+            <label for="problem-url" class="mb-1 block text-sm font-medium">Problem link <span class="font-normal text-slate-500">(optional)</span></label>
+            <input id="problem-url" type="url" inputmode="url" maxlength="300" autocomplete="off" spellcheck="false"
+              class="min-h-[44px] w-full rounded border border-slate-300 bg-white px-3 py-2 text-sm" placeholder="https://...">
+          </div>
+          <p class="text-xs text-slate-600">
+            AlgoGap does not open or scrape links. Paste the problem's rules and constraints above if you want them considered.
+            Only the site name of the link is shared with the AI model. AlgoGap will not output expected outputs or answers to specific test cases.
+            Neither field is saved in your browser history.
+          </p>
+        </div>
+      </details>
+      <div class="action-bar">
+        <button id="analyze" class="min-h-[44px] w-full rounded bg-slate-800 px-5 py-2 text-sm font-medium text-white hover:bg-slate-700 disabled:opacity-50 sm:w-auto">Analyze reasoning</button>
+        <span id="counter" class="text-xs text-slate-500"></span>
+        <span id="status" class="text-sm text-slate-600" role="status"></span>
+      </div>
+      <p id="input-error" class="mt-2 hidden text-sm text-red-700" role="alert"></p>
+    </section>
+
+    <!-- Result -->
+    <section id="result" class="hidden min-w-0 rounded border border-slate-200 bg-white p-4 sm:p-5" aria-labelledby="result-title">
+      <h2 id="result-title" tabindex="-1" class="mb-3 font-semibold">2. Diagnosis</h2>
+      <div id="result-body" class="space-y-4"></div>
+    </section>
+
+    <!-- Reasoning replay -->
+    <section id="replay" class="hidden min-w-0 rounded border border-slate-200 bg-white p-4 sm:p-5" aria-labelledby="h-replay">
+      <h2 id="h-replay" class="mb-1 font-semibold">Reasoning Replay: binary search</h2>
+      <p class="mb-3 text-sm text-slate-600">Predict what the code does on a fixed input. The trace is precomputed. Nothing is executed.</p>
+      <div id="replay-body"></div>
+    </section>
+
+    <!-- Drills -->
+    <section class="min-w-0 rounded border border-slate-200 bg-white p-4 sm:p-5" aria-labelledby="h-drills">
+      <h2 id="h-drills" class="mb-1 font-semibold">Micro-drills</h2>
+      <p id="drill-progress" class="mb-3 text-sm text-slate-600"></p>
+      <div id="drills" class="grid grid-cols-1 items-start gap-3 lg:grid-cols-2"></div>
+    </section>
+
+    <!-- History -->
+    <section class="min-w-0 rounded border border-slate-200 bg-white p-4 sm:p-5" aria-labelledby="h-history">
+      <h2 id="h-history" class="mb-1 font-semibold">Learning history</h2>
+      <p class="mb-3 text-sm text-slate-600">Stored only in this browser (localStorage). No account, no cloud.</p>
+      <p class="mb-2 text-sm text-slate-600">Your history stays in this browser. Exporting creates a file you can send to your teacher or study partner.</p>
+      <div class="mb-4 grid grid-cols-1 gap-2 sm:flex sm:flex-wrap">
+        <button id="export-history" class="min-h-[44px] rounded border border-slate-300 bg-white px-3 py-2 text-sm hover:bg-slate-100">Export my history (JSON)</button>
+        <button id="load-sample" class="min-h-[44px] rounded border border-slate-300 px-3 py-2 text-sm hover:bg-slate-100">Load sample history (demo data)</button>
+        <button id="clear-history" class="min-h-[44px] rounded border border-red-300 px-3 py-2 text-sm text-red-800 hover:bg-red-50">Clear learning history</button>
+      </div>
+      <p id="export-status" class="mb-3 text-sm text-slate-600" role="status"></p>
+      <div id="history-body" class="grid grid-cols-1 gap-5 md:grid-cols-2"></div>
+    </section>
+  </main>
+
+  <footer class="mx-auto max-w-4xl px-4 pb-8 text-xs text-slate-500">
+    AlgoGap for ConstructEd 2026. Heuristic checks show "potential code patterns", never proof of a bug.
+  </footer>
+
+  <script src="/app.js" defer></script>
+</body>
+</html>
